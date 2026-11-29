@@ -156,7 +156,7 @@ export default function Navigation() {
 
   return (
     <>
-      <header className="fixed top-0 z-50 w-full bg-white border-b border-neutral-200 select-none px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
+      <header className="fixed top-0 z-50 w-full bg-white border-b border-neutral-200 select-none px-4 sm:px-8 md:px-12 lg:px-16 xl:px-8 2xl:px-20">
         <div className="w-full max-w-[1700px] mx-auto h-16 lg:h-20 flex items-center justify-between">
 
           <Link
@@ -168,14 +168,14 @@ export default function Navigation() {
               alt="Lambda & Novum"
               width={2991}
               height={358}
-              className="h-9 sm:h-11 md:h-12 w-auto max-w-[220px] sm:max-w-[320px] md:max-w-[360px] object-contain outline-none border-none select-none pointer-events-none"
+              className="h-9 sm:h-11 md:h-12 xl:h-10 2xl:h-12 w-auto max-w-[220px] sm:max-w-[320px] md:max-w-[360px] xl:max-w-[290px] 2xl:max-w-[360px] object-contain outline-none border-none select-none pointer-events-none"
               priority
               unoptimized
             />
           </Link>
 
           {/* Desktop Navigation - centered */}
-          <nav className="hidden xl:flex items-center justify-center flex-1 px-4">
+          <nav className="hidden xl:flex items-center justify-center flex-1 min-w-0 px-2 2xl:px-4">
             {navigationItems.map((item) => {
               const active = isActive(item);
 
@@ -187,7 +187,7 @@ export default function Navigation() {
                       href={withBase(item.href)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="relative h-full flex items-center px-4 text-[17px] font-light md:font-normal tracking-tight transition-colors text-neutral-900 hover:text-brand-blue"
+                      className="relative h-full flex items-center whitespace-nowrap px-2.5 2xl:px-4 text-[15.5px] 2xl:text-[17px] font-light md:font-normal tracking-tight transition-colors text-neutral-900 hover:text-brand-blue"
                     >
                       {item.label}
                     </a>
@@ -198,7 +198,7 @@ export default function Navigation() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className={`relative h-full flex items-center px-4 text-[17px] font-light md:font-normal tracking-tight transition-colors ${
+                    className={`relative h-full flex items-center whitespace-nowrap px-2.5 2xl:px-4 text-[15.5px] 2xl:text-[17px] font-light md:font-normal tracking-tight transition-colors ${
                       active ? 'text-brand-blue font-normal' : 'text-neutral-900 hover:text-brand-blue'
                     }`}
                   >
@@ -218,11 +218,11 @@ export default function Navigation() {
                   onMouseLeave={() => setActiveDropdown(null)}
                 >
                   <button
-                    className={`relative h-full flex items-center gap-1.5 px-4 text-[17px] font-light md:font-normal tracking-tight focus:outline-none transition-colors cursor-pointer ${active ? 'text-brand-blue font-normal' : 'text-neutral-900 hover:text-brand-blue'
+                    className={`relative h-full flex items-center gap-1 2xl:gap-1.5 whitespace-nowrap px-2.5 2xl:px-4 text-[15.5px] 2xl:text-[17px] font-light md:font-normal tracking-tight focus:outline-none transition-colors cursor-pointer ${active ? 'text-brand-blue font-normal' : 'text-neutral-900 hover:text-brand-blue'
                       }`}
                   >
                     {item.label}
-                    <ChevronDown className={`w-[18px] h-[18px] transition-transform duration-200 ${activeDropdown === item.label ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-4 h-4 2xl:w-[18px] 2xl:h-[18px] shrink-0 transition-transform duration-200 ${activeDropdown === item.label ? 'rotate-180' : ''}`} />
                     {active && (
                       <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-blue" />
                     )}
@@ -453,10 +453,10 @@ export default function Navigation() {
           </nav>
 
           {/* Right side - search, desktop CTAs, mobile hamburger */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 xl:gap-2 2xl:gap-3 shrink-0">
             {/* Desktop Search Bar */}
             <div className="hidden xl:block">
-              <NavSearchBar className="w-[140px] 2xl:w-[180px]" placeholder="Search..." />
+              <NavSearchBar compactBelow2xl className="2xl:w-[180px]" placeholder="Search..." />
             </div>
 
             {/* Desktop Virtual Tour CTA */}
@@ -464,7 +464,7 @@ export default function Navigation() {
               href={withBase("/virtual-tour/00%20MAIN%20BUILDING/index.htm")}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden xl:inline-flex items-center justify-center px-5 py-2 rounded-full border border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white text-[15px] font-light md:font-normal tracking-tight transition-all shadow-sm"
+              className="hidden xl:inline-flex items-center justify-center whitespace-nowrap px-4 2xl:px-5 py-2 rounded-full border border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white text-[15px] font-light md:font-normal tracking-tight transition-all shadow-sm xl:text-[14px] 2xl:text-[15px]"
             >
               Virtual Tour
             </a>
@@ -472,7 +472,7 @@ export default function Navigation() {
             {/* Desktop Contact CTA */}
             <Link
               href="/contact"
-              className="hidden xl:inline-flex items-center justify-center px-5 py-2 rounded-full border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white text-[15px] font-light md:font-normal tracking-tight transition-all"
+              className="hidden xl:inline-flex items-center justify-center whitespace-nowrap px-4 2xl:px-5 py-2 rounded-full border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white text-[15px] xl:text-[14px] 2xl:text-[15px] font-light md:font-normal tracking-tight transition-all"
             >
               Contact Us
             </Link>
