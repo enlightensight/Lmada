@@ -62,6 +62,12 @@ run('scp', [...SSH_OPTS, path.join(PKG, '.htaccess'), `${HOST}:.htaccess`]);
 const IMAGE_MAP = path.join(ROOT, 'deploy', 'webp-map.json');
 const hasImageMap = fs.existsSync(IMAGE_MAP);
 if (hasImageMap) run('scp', [...SSH_OPTS, IMAGE_MAP, path.join(ROOT, 'scripts', 'apply_image_map.mjs'), `${HOST}:`]);
+// Content changes made here with scripts/cms_data_patch.mjs: the server keeps its own CMS data, so the same
+// patch is applied to it below (text-matched; a patch that does not fit stops the deploy before the swap).
+// After a successful deploy the patch moves to deploy/applied/ so it is not applied again.
+const CONTENT_PATCH = path.join(ROOT, 'deploy', 'content-patch.json');
+const hasContentPatch = fs.existsSync(CONTENT_PATCH);
+if (hasContentPatch) run('scp', [...SSH_OPTS, CONTENT_PATCH, path.join(ROOT, 'scripts', 'cms_data_patch.mjs'), `${HOST}:`]);
 
 step('unpack, keep server content, swap, restart');
 ssh(`set -e
@@ -73,6 +79,7 @@ if [ -d app ]; then
   [ -f app/.env.production ] && cp -p app/.env.production app.next/.env.production
 fi
 ${hasImageMap ? 'node apply_image_map.mjs webp-map.json app.next/src/data/storedPages.json app.next/src/data/storedInsights.json && rm -f webp-map.json apply_image_map.mjs' : ''}
+${hasContentPatch ? 'node cms_data_patch.mjs content-patch.json --store app.next/src/data/storedPages.json && rm -f content-patch.json cms_data_patch.mjs' : ''}
 chmod 600 app.next/.env.production 2>/dev/null || true
 rm -rf app.prev
 [ -d app ] && mv app app.prev
@@ -94,4 +101,9 @@ if (!DRY && /\s(5\d\d|000|404)\s*$/m.test(out)) {
   process.exit(1);
 }
 fs.rmSync(TAR, { force: true });
+if (hasContentPatch && !DRY) {
+  const applied = path.join(ROOT, 'deploy', 'applied');
+  fs.mkdirSync(applied, { recursive: true });
+  fs.renameSync(CONTENT_PATCH, path.join(applied, `content-patch-${new Date().toISOString().slice(0, 10)}-${Date.now()}.json`));
+}
 step(`deployed: ${SITE}`);

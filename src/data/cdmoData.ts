@@ -585,7 +585,7 @@ export const cdmoData: CDMOPage[] = [
     "badge": "Our Leadership Team",
     "heading": "Experienced Scientists. Collaborative Partners.",
     "description": "Lambda CDMO is led by a multidisciplinary team spanning biologics development, analytical sciences, manufacturing, quality, and technology transfer. The leadership team brings together functional expertise across the biologics development and manufacturing lifecycle, with a shared focus on scientific rigor, operational execution, and sponsor needs.\n\nOur leaders work closely with sponsors and internal teams to guide programs from development and characterization through manufacturing and clinical supply, aligning scientific decisions with program objectives, quality requirements, and timelines.",
-    "image": "/images/team.webp",
+    "image": "/images/leadership-banner-lab-collaboration.webp",
     "sections": [
       {
         "id": "sec-leadership-team",
@@ -659,7 +659,7 @@ export const cdmoData: CDMOPage[] = [
     "heading": "Integrated Biologics Development & GMP Manufacturing",
     "description": "Our Ahmedabad facility brings together **cell line development, upstream and downstream process development, analytical development and characterization, drug product development, and GMP manufacturing** within an integrated biologics development and manufacturing environment.",
     "images": [
-      "/images/Biologics CDMO.png"
+      "/images/Biologics CDMO Overview.png"
     ],
     "sections": [
       {
@@ -1062,7 +1062,7 @@ export const cdmoData: CDMOPage[] = [
     "badge": "Overview",
     "heading": "One Partner Across the Development Journey.",
     "description": "Successful biologics development requires seamless coordination across development, manufacturing, analytical sciences, and quality functions. At Lambda CDMO, these capabilities are brought together across our Ahmedabad, India and London, UK facilities, with complementary capabilities supporting different stages of the development journey.\n\nOur integrated model helps maintain process continuity, reduce technology transfer risks, and support efficient progression from development to clinical supply.",
-    "image": "/images/Biologics CDMO.png",
+    "image": "/images/Biologics CDMO Overview.png",
     "capabilities": [
       "Cell line development",
       "Upstream and downstream process development",
@@ -1114,7 +1114,7 @@ export const cdmoData: CDMOPage[] = [
     "badge": "Quality",
     "heading": "Quality and Regulatory Framework",
     "description": "Lambda CDMO's quality framework supports **product quality, process consistency, data integrity, and regulatory compliance** across biologics development and manufacturing.\n\nFrom process development and analytical characterization through GMP manufacturing and quality control, our operations are supported by defined systems for **documentation, traceability, risk management, change control, and continuous improvement**.",
-    "image": "/images/quality.webp",
+    "image": "/images/quality-banner-qc-vials.webp",
     "sections": [
       {
         "id": "sec-vntb1mo",
@@ -1423,7 +1423,7 @@ export const cdmoData: CDMOPage[] = [
     "faqs": [
       {
         "question": "What analytical techniques does Lambda CDMO use?",
-        "answer": "We use HPLC, UPLC, SEC-HPLC, ion exchange chromatography, capillary electrophoresis, LC-MS, cell-based assays, ELISA, and ligand/receptor binding assays."
+        "answer": "We use HPLC, UPLC, SEC-HPLC, ion exchange chromatography, capillary electrophoresis, LC-MS, cell-based assays, ELISA, SPR-based ligand-binding assays, and flow cytometry-based receptor-binding assays."
       },
       {
         "question": "Are methods validated to regulatory guidelines?",
@@ -1483,7 +1483,7 @@ export const cdmoData: CDMOPage[] = [
         "subtitle": "",
         "text": "Manufacturing capabilities are designed to support scalable production, controlled process execution, and regulatory requirements throughout clinical development.",
         "secondaryTitle": "Single-Use Bioreactor Production Suites",
-        "secondaryText": "Operating flexible 50 L to 500 L SUB trains in ISO Class 7 / Grade C cleanroom suites with digital monitoring of critical process parameters to support clinical phases I through III.",
+        "secondaryText": "Operating flexible 50 L to 200 L SUB trains in ISO Class 7 / Grade C cleanroom suites with digital monitoring of critical process parameters to support clinical phases I through III.",
         "dark": false,
         "imageSide": "right",
         "bullets": []
@@ -1491,7 +1491,7 @@ export const cdmoData: CDMOPage[] = [
     ],
     "faqs": [
       {
-        "question": "What drug substance manufacturing phases does Lambda CDMO support?",
+        "question": "How does Lambda CDMO support drug substance manufacturing across different phases of clinical development?",
         "answer": "We support clinical development from First-in-Human studies through later-phase clinical programs, including Phase I to Phase III clinical supply."
       },
       {
@@ -1531,15 +1531,14 @@ export const cdmoData: CDMOPage[] = [
     "metaDesc": "Lambda CDMO provides integrated drug product manufacturing including formulation, aseptic fill-finish, packaging, and quality control for clinical supply.",
     "badge": "Manufacturing",
     "heading": "Reliable Drug Product Manufacturing for Clinical Supply",
-    "description": "Lambda CDMO provides drug product manufacturing capabilities supporting the transition from bulk drug substance to finished clinical products. The platform supports formulation, aseptic fill-finish, lyophilization, packaging, and quality control for clinical supply.",
+    "description": "Lambda CDMO provides drug product manufacturing capabilities supporting the transition from bulk drug substance to finished clinical products. The platform supports formulation, aseptic fill-finish, packaging, and quality control for clinical supply.",
     "image": "/images/menufacturing.webp",
     "capabilities": [
       "Formulation development and optimization",
       "Excipient compatibility studies",
       "GMP aseptic fill-finish operations",
-      "Liquid and lyophilized dosage forms",
+      "Liquid dosage forms",
       "Vial filling and primary container systems",
-      "Lyophilization cycle development",
       "Visual inspection and product release support",
       "Labelling and secondary packaging",
       "Stability storage and sample management",
@@ -1548,12 +1547,12 @@ export const cdmoData: CDMOPage[] = [
     "sections": [],
     "faqs": [
       {
-        "question": "What drug product forms does Lambda CDMO manufacture?",
-        "answer": "We support liquid and lyophilized dosage forms, aseptic vial filling, primary container systems, and secondary packaging for clinical supply."
+        "question": "What aspects of drug product formulation development does Lambda CDMO specialize in?",
+        "answer": "Lambda CDMO supports liquid dosage forms, including aseptic filling of vials, prefilled syringes (PFS), and cartridges. Our capabilities cover formulation development, primary container systems, and secondary packaging to support clinical trial supply requirements."
       },
       {
-        "question": "Does Lambda CDMO provide formulation development?",
-        "answer": "Yes. We provide formulation development and optimization, excipient compatibility studies, and lyophilization cycle development."
+        "question": "What drug product manufacturing capabilities does Lambda CDMO offer for clinical supply?",
+        "answer": "Lambda CDMO supports clinical drug product manufacturing through formulation development, GMP aseptic fill-finish, vial filling, visual inspection, labelling, secondary packaging, stability storage, and quality control documentation. Its capabilities cover liquid dosage forms and primary container systems, supporting the preparation of finished clinical products from bulk drug substance."
       }
     ],
     "faqSubtitle": "TECHNICAL & OPERATIONAL CLARIFICATIONS"
@@ -1636,7 +1635,8 @@ export const cdmoData: CDMOPage[] = [
       "Forced degradation and stress studies",
       "Reference product characterization",
       "Biosimilar comparability and analytical similarity assessment",
-      "Product characterization supporting regulatory submissions"
+      "Product characterization supporting regulatory submissions",
+      "Host cell protein (HCP) characterization using proteomics workflows"
     ],
     "analyticalTechnologies": [
       {
@@ -1707,7 +1707,7 @@ export const cdmoData: CDMOPage[] = [
     "bioassayCapabilities": [
       "Cell-based potency assays",
       "Reporter gene assays",
-      "Binding assays",
+      "Binding assays using SPR and flow cytometry",
       "ADCC and CDC functional assays",
       "Mechanism-of-action assays",
       "Reference standard qualification",
@@ -1718,7 +1718,9 @@ export const cdmoData: CDMOPage[] = [
       "ADA confirmation and titration",
       "Neutralizing antibody (NAb) assays",
       "In vitro immunogenicity risk assessment",
-      "Immunogenicity support for clinical development"
+      "Immunogenicity support for clinical development",
+      "Large-molecule ligand-binding assays to support clinical PK assessments",
+      "Clinical biomarker analysis using fit-for-purpose methods"
     ],
     "footerNote": "Methods and testing strategies are developed and applied with applicable regulatory and compendial requirements in mind, according to the intended use of the assay.",
     "sections": [],
@@ -1732,7 +1734,10 @@ export const cdmoData: CDMOPage[] = [
         "answer": "We offer anti-drug antibody (ADA) screening and confirmation, neutralizing antibody (NAb) assays, and in vitro immunogenicity risk assessment."
       }
     ],
-    "faqSubtitle": "TECHNICAL & OPERATIONAL CLARIFICATIONS"
+    "faqSubtitle": "TECHNICAL & OPERATIONAL CLARIFICATIONS",
+    "customText": {
+      "immunogenicityHeading": "Clinical Pharmacokinetics (PK) & Immunogenicity Assessment"
+    }
   },
   {
     "slug": "microbiological",
@@ -1890,14 +1895,14 @@ export const cdmoData: CDMOPage[] = [
       "Recombinant protein expression using CHO, HEK293, and E. coli expression systems",
       "Process development and optimization",
       "Protein purification",
-      "Synthetic peptide development using recombinant technologies",
+      "Peptide development using recombinant technologies",
       "Analytical characterization and testing",
       "Product quality and stability assessment",
       "In vitro immunogenicity assessment",
       "Drug substance manufacturing",
       "Drug product manufacturing"
     ],
-    "footerNote": "Capabilities are designed to support recombinant proteins, fusion proteins, enzymes, cytokines, growth factors, and synthetic peptides while maintaining product quality and regulatory compliance throughout development and manufacturing.",
+    "footerNote": "Capabilities are designed to support recombinant proteins, fusion proteins, enzymes, cytokines, growth factors, and peptides while maintaining product quality and regulatory compliance throughout development and manufacturing.",
     "sections": [],
     "faqs": [
       {

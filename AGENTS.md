@@ -217,7 +217,11 @@ Rules the audit enforces — keep them true when changing a layout:
   them and is what the admin panel shows and links to. When a public address changes, update it there, keep the
   alias in `getStoredPage` and add a redirect in `next.config.ts`; the audit fails if the admin's address redirects.
 - Change stored content with `node scripts/cms_data_patch.mjs patch.json` (updates the live data and the
-  defaults together) rather than editing the JSON by hand.
+  defaults together) rather than editing the JSON by hand. A deploy keeps the server's own CMS data, so for
+  content that must also change on the client test server save the patch as `deploy/content-patch.json`
+  (text-matched ops such as `replaceText` / `replaceItem` / `insertAfter` / `removeItem`, which work even when
+  the server's data is ordered differently and can run twice): `deploy_cdmotest.mjs` applies it to the server's
+  data before the swap, stops if it does not fit, and afterwards moves it to `deploy/applied/`.
 - Large images: `node scripts/convert_images_webp.mjs [--min-mb 1]` converts the PNG/JPEG files the site uses
   to WebP and rewrites every reference (code, defaults and CMS data, so the admin shows the .webp). It writes
   `deploy/webp-map.json`; the next `deploy_cdmotest.mjs` renames the server's own CMS data with it

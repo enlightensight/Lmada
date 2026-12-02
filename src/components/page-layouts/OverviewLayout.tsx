@@ -58,7 +58,7 @@ import BiologicsWorkflowGraphic from '@/components/BiologicsWorkflowGraphic';
 import BiologicsCircularGraphic from '@/components/BiologicsCircularGraphic';
 import { getSectionEquipment, ALL_EQUIPMENT_ITEMS } from '@/data/equipmentData';
 import { makePageText, slotsForPage } from '@/lib/pageText';
-import { OVERVIEW_TEXT_SLOTS, INDIA_GALLERY_TILE_COUNT } from '@/data/textSlots/overview';
+import { OVERVIEW_TEXT_SLOTS } from '@/data/textSlots/overview';
 import type { CDMOPage, CDMOSection } from '@/data/cdmoData';
 import type { PageContent } from '@/types/page';
 import { getListIcons, pickIcon } from '@/components/icons/SiteIcon';
@@ -221,18 +221,9 @@ export default function OverviewLayout({ page, content }: OverviewLayoutProps) {
   // any media still gets a placeholder image.
   const narrativeSections = narrativeIdx.map((i) => content.sections[i] ?? sections[i]);
 
-  const facilityGallery = isIndia ? (
-    <FacilityGallery
-      heading={t('galleryHeading')}
-      intro={t('galleryIntro')}
-      items={Array.from({ length: INDIA_GALLERY_TILE_COUNT }, (_, i) => ({
-        name: t(`galleryItem${i + 1}Name`),
-        image: t(`galleryItem${i + 1}Image`),
-      }))}
-    />
-  ) : (
-    <FacilityGallery />
-  );
+  // Equipment gallery under the first section of a "facility" page. The Ahmedabad (India) page no
+  // longer shows one (removed at the client's request, Dec 2026).
+  const facilityGallery = <FacilityGallery />;
 
   const narrative = (
     <>
@@ -413,7 +404,7 @@ export default function OverviewLayout({ page, content }: OverviewLayoutProps) {
                   )}
                 </div>
               </section>
-              {(page.slug === 'facility' || isIndia) && idx === 0 && facilityGallery}
+              {page.slug === 'facility' && idx === 0 && facilityGallery}
             </div>
           );
         }
@@ -764,7 +755,7 @@ export default function OverviewLayout({ page, content }: OverviewLayoutProps) {
                 )}
               </div>
             </section>
-            {(page.slug === 'facility' || isIndia) && idx === 0 && facilityGallery}
+            {page.slug === 'facility' && idx === 0 && facilityGallery}
           </div>
         );
       })}

@@ -113,8 +113,8 @@ export const SERVICES_TEXT_SLOTS: PageTextSlot[] = [
   {
     key: 'immunogenicityHeading',
     pages: ['characterization/bioassays'],
-    label: 'Immunogenicity testing grid heading',
-    default: 'Immunogenicity Testing',
+    label: 'Clinical PK & immunogenicity grid heading',
+    default: 'Clinical Pharmacokinetics (PK) & Immunogenicity Assessment',
     group: 'Bioassay and immunogenicity grids',
   },
 ];

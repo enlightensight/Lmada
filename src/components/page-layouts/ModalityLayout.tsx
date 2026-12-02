@@ -127,7 +127,7 @@ export default function ModalityLayout({ page, content }: ModalityLayoutProps) {
               <div className="bg-neutral-50/80 border border-neutral-200/80 rounded-[12px] p-6 sm:p-8 lg:p-10 shadow-xs">
                 <div className="w-full space-y-2 text-[15px] sm:text-[16px] xl:text-[17px] text-slate-600 font-normal leading-relaxed">
                   {page.footerNote.split('\n\n').map((paragraph, idx) => (
-                    <p key={idx} className="lg:whitespace-nowrap">
+                    <p key={idx}>
                       {paragraph}
                     </p>
                   ))}

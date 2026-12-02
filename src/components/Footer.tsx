@@ -35,7 +35,7 @@ export default function Footer() {
       links: [
         { name: 'Analytical Testing', href: '/characterization/analytical-testing' },
         { name: 'Physicochemical Characterization', href: '/characterization/physicochemical-characterization' },
-        { name: 'Bioassays & Immunogenicity Testing', href: '/characterization/bioassays-immunogenicity-testing' },
+        { name: 'Bioassay, PK & Immunogenicity Testing', href: '/characterization/bioassays-immunogenicity-testing' },
         { name: 'Microbiological Testing', href: '/characterization/microbiological-testing' },
       ],
     },

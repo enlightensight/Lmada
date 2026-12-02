@@ -158,7 +158,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           links: [
             { label: 'Analytical Testing', href: '/characterization/analytical-testing', icon: Microscope },
             { label: 'Physicochemical Characterization', href: '/characterization/physicochemical-characterization', icon: Atom },
-            { label: 'Bioassays & Immunogenicity Testing', href: '/characterization/bioassays-immunogenicity-testing', icon: HeartPulse },
+            { label: 'Bioassay, PK & Immunogenicity Testing', href: '/characterization/bioassays-immunogenicity-testing', icon: HeartPulse },
             { label: 'Microbiological Testing', href: '/characterization/microbiological-testing', icon: PetriDishIcon },
           ],
         },
