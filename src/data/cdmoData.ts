@@ -130,6 +130,8 @@ export interface CDMOPage {
   image?: string;
   images?: string[];
   heroVideo?: string;
+  /** Home page: hero video shown on phones (under 768px) instead of `heroVideo`, framed for a portrait screen. */
+  heroVideoMobile?: string;
   heroMediaType?: 'image' | 'video';
   heroPrimaryCtaText?: string;
   heroPrimaryCtaLink?: string;
@@ -491,7 +493,8 @@ export const cdmoData: CDMOPage[] = [
     ],
     "lastSavedAt": "2026-10-03T14:53:31.773Z",
     "lastPublishedAt": "2026-10-03T11:33:41.751Z",
-    "updatedAt": "2026-10-03T11:33:41.751Z"
+    "updatedAt": "2026-10-03T11:33:41.751Z",
+    "heroVideoMobile": "/videos/mobile_hero.webm"
   },
   {
     "slug": "about",

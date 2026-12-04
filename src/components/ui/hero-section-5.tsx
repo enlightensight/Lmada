@@ -12,8 +12,19 @@ interface HeroSectionProps {
     videoSrc?: string;
     /** Set to 'image' to show `videoSrc` as a still background image instead of a looping video. */
     mediaType?: 'image' | 'video';
+    /** Portrait video for phones (under 768px); used when the desktop media is a video. */
+    mobileVideoSrc?: string;
     primaryCta?: { text: string; link: string };
     secondaryCta?: { text: string; link: string };
+}
+
+/** MIME type for a <source>, so browsers skip formats they cannot play (e.g. WebM on older iPhones). */
+function videoMimeType(url: string): string | undefined {
+    const ext = url.split('?')[0].split('.').pop()?.toLowerCase();
+    if (ext === 'webm') return 'video/webm';
+    if (ext === 'mp4' || ext === 'm4v') return 'video/mp4';
+    if (ext === 'ogg') return 'video/ogg';
+    return undefined; // .mov etc.: let the browser try the file itself
 }
 
 export function HeroSection({
@@ -22,7 +33,8 @@ export function HeroSection({
     description = 'Lambda CDMO provides integrated development, analytical characterization, and GMP manufacturing services, supporting biopharmaceutical innovators from early-stage development through clinical supply.',
     videoSrc = '/videos/newhero.mp4',
     mediaType = 'video',
-    primaryCta = { text: 'Get in touch', link: '/contact' },
+    mobileVideoSrc,
+    primaryCta ={ text: 'Get in touch', link: '/contact' },
     secondaryCta = { text: 'Explore Services', link: '/services/cell-line' }
 }: HeroSectionProps = {}) {
     return (
@@ -39,15 +51,25 @@ export function HeroSection({
                             className="absolute inset-0 w-full h-full object-cover object-center"
                         />
                     ) : (
+                        // The browser picks the first <source> that matches: the phone video under 768px (if it can play
+                        // that format; otherwise it falls through), else the desktop video. Only one file is downloaded.
                         <video
-                            key={videoSrc || '/videos/newhero.mp4'}
-                            src={withBase(videoSrc || '/videos/newhero.mp4')}
+                            key={`${videoSrc || '/videos/newhero.mp4'}|${mobileVideoSrc || ''}`}
                             autoPlay
                             loop
                             muted
                             playsInline
                             className="absolute inset-0 w-full h-full object-cover object-center md:object-center"
-                        />
+                        >
+                            {mobileVideoSrc && (
+                                <source
+                                    src={withBase(mobileVideoSrc)}
+                                    media="(max-width: 767px)"
+                                    type={videoMimeType(mobileVideoSrc)}
+                                />
+                            )}
+                            <source src={withBase(videoSrc || '/videos/newhero.mp4')} type={videoMimeType(videoSrc || '/videos/newhero.mp4')} />
+                        </video>
                     )}
                     {/* Left-side blurry overlay: gradual decrease to half width (50%) - desktop only to preserve mobile clarity */}
                     <div

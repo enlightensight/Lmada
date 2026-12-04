@@ -62,6 +62,8 @@ export default function HomeClientView({ pageData }: HomeClientViewProps) {
   // The admin panel stores the chosen media type; fall back to the file extension.
   const heroMediaType: 'image' | 'video' =
     isVideoFile(heroMedia) ? 'video' : (pageData?.heroMediaType === 'image' || !pageData?.heroMediaType ? 'image' : 'video');
+  // Separate portrait video for phones (the desktop video crops badly on a narrow screen)
+  const heroMobileVideo = isVideoFile(pageData?.heroVideoMobile) ? pageData?.heroVideoMobile : undefined;
   const heroPrimaryCta = {
     text: pageData?.heroPrimaryCtaText || pageData?.primaryCta?.text || 'GET IN TOUCH',
     link: pageData?.heroPrimaryCtaLink || pageData?.primaryCta?.link || '/contact',
@@ -292,6 +294,7 @@ export default function HomeClientView({ pageData }: HomeClientViewProps) {
         subtitle={heroSubtitle}
         description={heroDesc}
         videoSrc={heroMedia}
+        mobileVideoSrc={heroMobileVideo}
         mediaType={heroMediaType}
         primaryCta={heroPrimaryCta}
         secondaryCta={heroSecondaryCta}

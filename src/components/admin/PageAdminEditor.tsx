@@ -7280,7 +7280,7 @@ export default function PageAdminEditor({
                     'category', 'slug', 'title', 'metaTitle', 'metaDesc', 'layoutTemplate', 'status', 'isPublished', 'isCustom',
                     'hasUnpublishedChanges', 'lastSavedAt', 'lastPublishedAt', 'updatedAt', 'createdAt',
                     'sections', 'faqs', 'faqTitle', 'faqSubtitle', 'faqButtonText', 'faqButtonLink', 'customText',
-                    'heading', 'subtitle', 'description', 'badge', 'image', 'images', 'heroVideo', 'heroMediaType', 'mediaType',
+                    'heading', 'subtitle', 'description', 'badge', 'image', 'images', 'heroVideo', 'heroVideoMobile', 'heroMediaType', 'mediaType',
                     'heroPrimaryCtaText', 'heroPrimaryCtaLink', 'heroSecondaryCtaText', 'heroSecondaryCtaLink',
                     'ctaTitle', 'ctaSubtitle', 'primaryCta', 'secondaryCta',
                   ]}
@@ -7666,6 +7666,32 @@ export default function PageAdminEditor({
                     aspectRatioClass="aspect-[21/9]"
                     helperText="Videos (.mp4) autoplay seamlessly in the background with ambient bioprocess motion."
                   />
+
+                  {page.category === 'home' && (
+                    <MediaControlWithPreview
+                      label="Mobile Hero Video (phones, under 768px wide)"
+                      mediaUrl={page.heroVideoMobile || ''}
+                      mediaType="video"
+                      allowTypeToggle={false}
+                      placeholder="/videos/mobile_hero.webm"
+                      onChangeUrl={(url) => setPage((prev) => ({ ...prev, hasUnpublishedChanges: true, heroVideoMobile: url }))}
+                      onChangeMediaType={() => {}}
+                      onOpenPresetGallery={() => {
+                        setGalleryTargetCallback(() => (url: string) => {
+                          setPage((prev) => ({ ...prev, hasUnpublishedChanges: true, heroVideoMobile: url }));
+                        });
+                        setIsGalleryModalOpen(true);
+                      }}
+                      onUploadFile={(file) => {
+                        handleFileUpload(file, (url) => {
+                          setPage((prev) => ({ ...prev, hasUnpublishedChanges: true, heroVideoMobile: url }));
+                        });
+                      }}
+                      uploading={uploading}
+                      aspectRatioClass="aspect-[9/16] max-w-[240px]"
+                      helperText="Portrait video played on phones instead of the video above (which is cropped on narrow screens). Used when the hero above is a video. Leave empty to use the same video on all screens."
+                    />
+                  )}
                 </div>
               </div>
             );
