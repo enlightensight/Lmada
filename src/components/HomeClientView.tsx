@@ -128,7 +128,7 @@ export default function HomeClientView({ pageData }: HomeClientViewProps) {
       items: [
         { name: 'Analytical Testing', icon: Microscope, href: '/characterization/analytical-testing' },
         { name: 'Physicochemical Characterization', icon: Scale, href: '/characterization/physicochemical-characterization' },
-        { name: 'Bioassays & Immunogenicity Testing', icon: HeartPulse, href: '/characterization/bioassays-immunogenicity-testing' },
+        { name: 'Bioassay, PK & Immunogenicity Testing', icon: HeartPulse, href: '/characterization/bioassays-immunogenicity-testing' },
         { name: 'Microbiological Testing', icon: Bug, href: '/characterization/microbiological-testing' },
       ],
       href: '/analytical-characterization-testing',

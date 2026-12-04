@@ -1294,7 +1294,7 @@ export default function PageAdminEditor({
       setIsLayoutModalOpen(false);
       if (hasBioassays) {
         setIsBioassaysCardOpen(true);
-        setToast({ type: 'success', message: 'Bioassay & Immunogenicity Testing Suites is already on this page.' });
+        setToast({ type: 'success', message: 'Bioassay, PK & Immunogenicity Testing Suites is already on this page.' });
         setTimeout(() => setToast(null), 3000);
         return;
       }
@@ -1314,7 +1314,7 @@ export default function PageAdminEditor({
           ]
         }));
         setIsBioassaysCardOpen(true);
-        setToast({ type: 'success', message: 'Added "Bioassay & Immunogenicity Testing Suites" section to page.' });
+        setToast({ type: 'success', message: 'Added "Bioassay, PK & Immunogenicity Testing Suites" section to page.' });
         setTimeout(() => setToast(null), 3000);
         return;
       }
@@ -1322,7 +1322,7 @@ export default function PageAdminEditor({
       const newSection: CDMOSection = {
         id: newSecId,
         style: 'cards-grid',
-        title: 'Bioassay & Immunogenicity Testing',
+        title: 'Bioassay, PK & Immunogenicity Testing',
         subtitle: 'FUNCTIONAL CHARACTERIZATION',
         text: 'Validated cellular and immunological assays to assess potency, biological activity, and immunogenicity.',
         dark: false,
@@ -1339,7 +1339,7 @@ export default function PageAdminEditor({
         sections: [...(prev.sections || []), newSection]
       }));
       setOpenSectionId(page.sections?.length || 0);
-      setToast({ type: 'success', message: 'Added "Bioassays & Immunogenicity" section to page.' });
+      setToast({ type: 'success', message: 'Added "Bioassay, PK & Immunogenicity" section to page.' });
       setTimeout(() => setToast(null), 3000);
       return;
     }
@@ -2798,7 +2798,7 @@ export default function PageAdminEditor({
                         </span>
                       </div>
                       <h3 className="text-base sm:text-lg font-bold text-neutral-900 truncate">
-                        {bioassaysSecNum}. Bioassay & Immunogenicity Testing Suites
+                        {bioassaysSecNum}. Bioassay, PK & Immunogenicity Testing Suites
                       </h3>
                     </div>
                   </div>
@@ -2807,14 +2807,14 @@ export default function PageAdminEditor({
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
-                        if (window.confirm('Remove Bioassay & Immunogenicity Testing Suites from this page? It will only appear if you add it back.')) {
+                        if (window.confirm('Remove Bioassay, PK & Immunogenicity Testing Suites from this page? It will only appear if you add it back.')) {
                           setPage((prev) => ({
                             ...prev,
                             bioassayCapabilities: undefined,
                             immunogenicityCapabilities: undefined,
                             hasUnpublishedChanges: true,
                           }));
-                          setToast({ type: 'success', message: 'Removed Bioassay & Immunogenicity Suites from page.' });
+                          setToast({ type: 'success', message: 'Removed Bioassay, PK & Immunogenicity Suites from page.' });
                           setTimeout(() => setToast(null), 3000);
                         }
                       }}

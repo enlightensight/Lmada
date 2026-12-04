@@ -371,7 +371,7 @@ export const SECTION_LAYOUTS: SectionLayoutOption[] = [
   },
   {
     id: 'bioassays-suites',
-    name: 'Bioassay & Immunogenicity Testing Suites',
+    name: 'Bioassay, PK & Immunogenicity Testing Suites',
     category: 'data',
     icon: HeartPulse,
     tag: 'Testing Suites',

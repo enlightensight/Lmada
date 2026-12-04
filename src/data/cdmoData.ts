@@ -363,7 +363,7 @@ export const cdmoData: CDMOPage[] = [
                 "icon": "Scale"
               },
               {
-                "name": "Bioassays & Immunogenicity Testing",
+                "name": "Bioassay, PK & Immunogenicity Testing",
                 "href": "/characterization/bioassays-immunogenicity-testing",
                 "icon": "HeartPulse"
               },
@@ -1069,7 +1069,7 @@ export const cdmoData: CDMOPage[] = [
       "Analytical development and characterization",
       "Drug substance manufacturing",
       "Drug product manufacturing",
-      "Bioassays and immunogenicity testing",
+      "Bioassay, PK & immunogenicity testing",
       "Microbiological testing",
       "Quality control and batch release support"
     ],
@@ -1691,8 +1691,8 @@ export const cdmoData: CDMOPage[] = [
   {
     "slug": "bioassays",
     "category": "characterization",
-    "title": "Bioassays and Immunogenicity Testing — Lambda CDMO",
-    "metaTitle": "Bioassays & Immunogenicity Testing | Lambda CDMO",
+    "title": "Bioassay, PK & Immunogenicity Testing — Lambda CDMO",
+    "metaTitle": "Bioassay, PK & Immunogenicity Testing | Lambda CDMO",
     "metaDesc": "Lambda CDMO provides bioassay capabilities to evaluate biological activity, potency, binding, and functional properties of biologic products.",
     "badge": "Characterization",
     "heading": "Functional Testing for Biological Activity and Product Performance",
@@ -2309,9 +2309,9 @@ export const cdmoData: CDMOPage[] = [
             "buttonText": "Explore Physicochemical Characterization"
           },
           {
-            "title": "Bioassays & Immunogenicity Testing",
+            "title": "Bioassay, PK & Immunogenicity Testing",
             "link": "/characterization/bioassays-immunogenicity-testing",
-            "badge": "BIOASSAYS & IMMUNOGENICITY",
+            "badge": "BIOASSAY, PK & IMMUNOGENICITY",
             "image": "/images/Analytical/Biacore 8K Plus.webp",
             "description": "Bioassay capabilities to evaluate biological activity, potency, binding, and functional properties of biologic products across development and manufacturing.",
             "bullets": [
@@ -2320,7 +2320,7 @@ export const cdmoData: CDMOPage[] = [
               "Binding assays",
               "ADCC and CDC functional assays"
             ],
-            "buttonText": "Explore Bioassays & Immunogenicity Testing"
+            "buttonText": "Explore Bioassay, PK & Immunogenicity Testing"
           },
           {
             "title": "Microbiological Testing",

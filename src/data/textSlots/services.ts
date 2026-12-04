@@ -108,13 +108,13 @@ export const SERVICES_TEXT_SLOTS: PageTextSlot[] = [
     pages: ['characterization/bioassays'],
     label: 'Bioassay capabilities grid heading',
     default: 'Bioassay Capabilities',
-    group: 'Bioassay and immunogenicity grids',
+    group: 'Bioassay, PK and immunogenicity grids',
   },
   {
     key: 'immunogenicityHeading',
     pages: ['characterization/bioassays'],
     label: 'Clinical PK & immunogenicity grid heading',
     default: 'Clinical Pharmacokinetics (PK) & Immunogenicity Assessment',
-    group: 'Bioassay and immunogenicity grids',
+    group: 'Bioassay, PK and immunogenicity grids',
   },
 ];

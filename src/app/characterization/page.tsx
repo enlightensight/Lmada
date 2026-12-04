@@ -82,7 +82,7 @@ const DEFAULT_CHARACTERIZATION_SUB_SERVICES = [
     ],
   },
   {
-    title: 'Bioassays & Immunogenicity Testing',
+    title: 'Bioassay, PK & Immunogenicity Testing',
     slug: 'bioassays',
     href: '/characterization/bioassays-immunogenicity-testing',
     image: '/images/Analytical/Biacore 8K Plus.webp',
