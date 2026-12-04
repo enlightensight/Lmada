@@ -2,6 +2,8 @@ import { withBase } from '@/lib/basePath';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Mail, Phone, MapPin } from 'lucide-react';
+import { CookieSettingsLink } from '@/components/CookieConsent';
+import { COOKIE_POLICY_URL, DSR_FORM_URL, PRIVACY_POLICY_URL } from '@/data/privacy';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -206,11 +208,24 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-8 pt-8 border-t border-neutral-200 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="mt-8 pt-8 border-t border-neutral-200 flex flex-col lg:flex-row items-center justify-between gap-4">
           <p className="text-xs text-neutral-400">
             © {currentYear} Lambda CDMO. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
+          {/* Privacy links: the main Lambda website's policies and Data Subject Rights form (src/data/privacy.ts) */}
+          <nav aria-label="Privacy" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer" className="text-xs text-neutral-400 hover:text-neutral-900 transition-colors">
+              Privacy Policy
+            </a>
+            <a href={COOKIE_POLICY_URL} target="_blank" rel="noopener noreferrer" className="text-xs text-neutral-400 hover:text-neutral-900 transition-colors">
+              Cookie Policy
+            </a>
+            <a href={DSR_FORM_URL} target="_blank" rel="noopener noreferrer" className="text-xs text-neutral-400 hover:text-neutral-900 transition-colors">
+              DSR Form
+            </a>
+            <CookieSettingsLink className="text-xs text-neutral-400 hover:text-neutral-900 transition-colors" />
+          </nav>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link href="/overview/quality" className="text-xs text-neutral-400 hover:text-neutral-900 transition-colors">
               Quality and Compliance
             </Link>

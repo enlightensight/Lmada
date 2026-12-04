@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { PRIVACY_POLICY_URL } from '@/data/privacy';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,11 +11,18 @@ const RECIPIENTS = ['communications@lambda-cro.com', 'lambdaresearch.digital@gma
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, email, projectType, scale, message } = body;
+    const { name, email, projectType, scale, message, privacyConsent, marketingConsent } = body;
 
     if (!name || !email || !message) {
       return NextResponse.json(
         { success: false, error: 'Name, email, and message are required.' },
+        { status: 400 }
+      );
+    }
+    // The form requires the visitor to accept the Privacy Policy (as on the main Lambda website)
+    if (privacyConsent !== true) {
+      return NextResponse.json(
+        { success: false, error: 'Please accept the Privacy Policy to send your inquiry.' },
         { status: 400 }
       );
     }
@@ -28,10 +36,17 @@ export async function POST(request: Request) {
       serviceRequested: projectType || 'Not specified',
       projectScale: scale || 'Not specified',
       message,
+      // Record of consent given with the inquiry
+      consent: {
+        privacyPolicyAccepted: true,
+        emailCommunications: marketingConsent === true,
+        privacyPolicyUrl: PRIVACY_POLICY_URL,
+        givenAt: new Date().toISOString(),
+      },
     };
 
     // Read existing submissions or initialize
-    let submissions: any[] = [];
+    let submissions: unknown[] = [];
     try {
       if (fs.existsSync(SUBMISSIONS_FILE)) {
         const fileContent = fs.readFileSync(SUBMISSIONS_FILE, 'utf-8');
@@ -54,7 +69,7 @@ export async function POST(request: Request) {
       console.warn('Could not persist submission to file:', saveErr);
     }
 
-    console.log(`[Contact Form Submission] Forwarded to: ${RECIPIENTS.join(', ')}`, newSubmission);
+    console.log(`[Contact Form Submission] ${newSubmission.id} queued for: ${RECIPIENTS.join(', ')}`);
 
     return NextResponse.json({
       success: true,
@@ -62,9 +77,9 @@ export async function POST(request: Request) {
       recipients: RECIPIENTS,
       submissionId: newSubmission.id,
     });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { success: false, error: error?.message || 'Failed to process inquiry' },
+      { success: false, error: error instanceof Error ? error.message : 'Failed to process inquiry' },
       { status: 500 }
     );
   }
@@ -72,13 +87,13 @@ export async function POST(request: Request) {
 
 export async function GET() {
   try {
-    let submissions: any[] = [];
+    let submissions: unknown[] = [];
     if (fs.existsSync(SUBMISSIONS_FILE)) {
       const fileContent = fs.readFileSync(SUBMISSIONS_FILE, 'utf-8');
       submissions = JSON.parse(fileContent);
     }
     return NextResponse.json({ success: true, count: submissions.length, recipients: RECIPIENTS });
-  } catch (err: any) {
-    return NextResponse.json({ success: false, error: err?.message }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ success: false, error: err instanceof Error ? err.message : String(err) }, { status: 500 });
   }
 }

@@ -10,7 +10,7 @@ import type { NextConfig } from "next";
 const HOSTED_VIRTUAL_TOUR_URL = 'https://lambda-virtual-tour.onrender.com';
 // Bump TOUR_VERSION (and the ?v= on the zone links inside the tour) after changing tour files: a CDN in front of
 // the client's server (Sucuri) keeps tour pages for days, and a new ?v= is a new address it has not cached yet.
-const TOUR_VERSION = '2';
+const TOUR_VERSION = '3';
 const TOUR_START = `00%20MAIN%20BUILDING/index.htm?v=${TOUR_VERSION}`;
 const virtualTourUrl = (
   process.env.VIRTUAL_TOUR_URL || (process.env.NODE_ENV === 'production' ? HOSTED_VIRTUAL_TOUR_URL : '')

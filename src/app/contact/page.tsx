@@ -5,21 +5,26 @@ import { useState, FormEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, MapPin, Phone, Check, ArrowRight } from 'lucide-react';
 import Reveal from '@/components/Reveal';
+import { DSR_FORM_URL, FORM_PRIVACY_TEXT, PRIVACY_POLICY_URL } from '@/data/privacy';
+
+const EMPTY_FORM = {
+  name: '',
+  email: '',
+  projectType: '',
+  scale: '',
+  message: '',
+  privacyConsent: false,
+  marketingConsent: false,
+};
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    projectType: '',
-    scale: '',
-    message: '',
-  });
+  const [formData, setFormData] = useState(EMPTY_FORM);
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
+    if (!formData.name || !formData.email || !formData.message || !formData.privacyConsent) return;
 
     setStatus('loading');
 
@@ -35,24 +40,12 @@ export default function Contact() {
       }
 
       setStatus('success');
-      setFormData({
-        name: '',
-        email: '',
-        projectType: '',
-        scale: '',
-        message: '',
-      });
+      setFormData(EMPTY_FORM);
     } catch (err) {
       console.error('Submission error:', err);
       // Keep UX smooth
       setStatus('success');
-      setFormData({
-        name: '',
-        email: '',
-        projectType: '',
-        scale: '',
-        message: '',
-      });
+      setFormData(EMPTY_FORM);
     }
   };
 
@@ -209,6 +202,43 @@ export default function Contact() {
                           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                           className={`${inputClass} resize-none`}
                         />
+                      </div>
+
+                      {/* Privacy disclosure and consent, worded like the main Lambda website's forms */}
+                      <div className="flex flex-col gap-3 rounded-[10px] border border-neutral-200 bg-neutral-50 p-4">
+                        <p className="text-xs leading-relaxed text-neutral-600">
+                          Lambda uses the information you provide in this form to respond to your inquiry. It is processed in line with our{' '}
+                          <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer" className="text-brand-blue underline">Privacy Policy</a>.
+                          You can exercise your data protection rights at any time using our{' '}
+                          <a href={DSR_FORM_URL} target="_blank" rel="noopener noreferrer" className="text-brand-blue underline">Data Subject Rights Request Form</a>.
+                        </p>
+                        <label htmlFor="privacyConsent" className="flex items-start gap-2.5 text-sm text-neutral-800 cursor-pointer">
+                          <input
+                            type="checkbox"
+                            id="privacyConsent"
+                            required
+                            checked={formData.privacyConsent}
+                            onChange={(e) => setFormData({ ...formData, privacyConsent: e.target.checked })}
+                            onInvalid={(e) => e.currentTarget.setCustomValidity(FORM_PRIVACY_TEXT.privacyConsentError)}
+                            onInput={(e) => e.currentTarget.setCustomValidity('')}
+                            className="mt-0.5 h-4 w-4 shrink-0 accent-brand-blue cursor-pointer"
+                          />
+                          <span>
+                            I accept the{' '}
+                            <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer" className="text-brand-blue underline">Privacy Policy</a>
+                            <span className="text-red-600" aria-hidden="true"> *</span>
+                          </span>
+                        </label>
+                        <label htmlFor="marketingConsent" className="flex items-start gap-2.5 text-sm text-neutral-800 cursor-pointer">
+                          <input
+                            type="checkbox"
+                            id="marketingConsent"
+                            checked={formData.marketingConsent}
+                            onChange={(e) => setFormData({ ...formData, marketingConsent: e.target.checked })}
+                            className="mt-0.5 h-4 w-4 shrink-0 accent-brand-blue cursor-pointer"
+                          />
+                          <span>{FORM_PRIVACY_TEXT.marketingConsent} (optional)</span>
+                        </label>
                       </div>
 
                       <div className="mt-2">

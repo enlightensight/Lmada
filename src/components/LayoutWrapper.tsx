@@ -4,6 +4,7 @@ import React from 'react';
 import { usePathname } from 'next/navigation';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import CookieConsent from '@/components/CookieConsent';
 
 interface LayoutWrapperProps {
   children: React.ReactNode;
@@ -22,6 +23,7 @@ export default function LayoutWrapper({ children }: LayoutWrapperProps) {
       <Navigation />
       <main className="flex-grow pt-16 lg:pt-20">{children}</main>
       <Footer />
+      <CookieConsent />
     </>
   );
 }

@@ -286,6 +286,15 @@ git-ignored and exists only on a developer machine. It lives in its own reposito
   `src/proxy.ts` sends visitors without a session away from `?preview=true` / `?previewId=` (unpublished drafts).
   In production the variables are required (see `.env.example`); `npm run dev` falls back to a development login.
   Never put credentials in client components or commit them; local values go in the git-ignored `.env.local`.
+- **Privacy and cookies** (aligned with the main Lambda website, which uses the CookieYes plugin):
+  `src/components/CookieConsent.tsx` is the banner, preference centre and revisit button; `src/lib/consent.ts`
+  reads/writes the same `cookieyes-consent` cookie (path `/`), so a choice is shared with www.lambda-cro.com.
+  Wording, categories, cookie lists and the policy/DSR links are in `src/data/privacy.ts`: add every new cookie
+  there. Anything that sets non-essential cookies (analytics, tag managers, YouTube/map embeds, social widgets)
+  must render inside `<ConsentGate category="...">` or check `hasConsent()`; nothing optional may load before
+  consent. The virtual tour's Google Analytics snippet checks the same cookie. Every form that collects personal
+  data needs the privacy notice and the required "I accept the Privacy Policy" checkbox (see the contact form),
+  and its API must reject submissions without `privacyConsent: true`. Do not log personal data to the console.
 - **External images**: Several components load images from `https://images.unsplash.com` and `https://images.pexels.com`. If you add a strict Content Security Policy, allowlist these domains or move assets to `/public`.
 - **Client-side code**: Because the site is mostly static, do not place secrets or API keys in client components. Use server-side Next.js features or environment variables only if a backend is introduced.
 - **Custom cursor**: `CustomCursor.tsx` reads `window` and `document` inside `useEffect` and uses a React Hook lint rule workaround. It intentionally returns early on touch devices to avoid broken behavior on mobile.
