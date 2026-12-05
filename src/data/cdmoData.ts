@@ -588,7 +588,7 @@ export const cdmoData: CDMOPage[] = [
     "badge": "Our Leadership Team",
     "heading": "Experienced Scientists. Collaborative Partners.",
     "description": "Lambda CDMO is led by a multidisciplinary team spanning biologics development, analytical sciences, manufacturing, quality, and technology transfer. The leadership team brings together functional expertise across the biologics development and manufacturing lifecycle, with a shared focus on scientific rigor, operational execution, and sponsor needs.\n\nOur leaders work closely with sponsors and internal teams to guide programs from development and characterization through manufacturing and clinical supply, aligning scientific decisions with program objectives, quality requirements, and timelines.",
-    "image": "/images/leadership-banner-lab-collaboration.webp",
+    "image": "/images/leadership-banner-team-hands.webp",
     "sections": [
       {
         "id": "sec-leadership-team",
@@ -1117,7 +1117,7 @@ export const cdmoData: CDMOPage[] = [
     "badge": "Quality",
     "heading": "Quality and Regulatory Framework",
     "description": "Lambda CDMO's quality framework supports **product quality, process consistency, data integrity, and regulatory compliance** across biologics development and manufacturing.\n\nFrom process development and analytical characterization through GMP manufacturing and quality control, our operations are supported by defined systems for **documentation, traceability, risk management, change control, and continuous improvement**.",
-    "image": "/images/quality-banner-qc-vials.webp",
+    "image": "/images/quality-banner-assurance-shield.webp",
     "sections": [
       {
         "id": "sec-vntb1mo",
